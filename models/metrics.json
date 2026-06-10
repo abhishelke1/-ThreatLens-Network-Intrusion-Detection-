@@ -1,0 +1,233 @@
+{
+  "best_model": "XGBoost",
+  "categories": [
+    "Normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "feature_importance": [
+    {
+      "feature": "serror_rate",
+      "importance": 0.1484
+    },
+    {
+      "feature": "count",
+      "importance": 0.1382
+    },
+    {
+      "feature": "num_failed_logins",
+      "importance": 0.0704
+    },
+    {
+      "feature": "connection_rate",
+      "importance": 0.0543
+    },
+    {
+      "feature": "byte_ratio",
+      "importance": 0.0541
+    },
+    {
+      "feature": "root_shell",
+      "importance": 0.0537
+    },
+    {
+      "feature": "duration",
+      "importance": 0.0456
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "importance": 0.04
+    },
+    {
+      "feature": "wrong_fragment",
+      "importance": 0.0355
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.034
+    }
+  ],
+  "dropped_features": [
+    "num_root",
+    "is_guest_login",
+    "srv_serror_rate",
+    "srv_rerror_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "models": {
+    "random_forest": {
+      "model_name": "Random Forest",
+      "accuracy": 0.7615,
+      "precision": 0.8153,
+      "recall": 0.7615,
+      "f1_score": 0.7202,
+      "roc_auc": 0.963,
+      "false_positive_rate": 0.3761,
+      "confusion_matrix": [
+        [
+          9421,
+          81,
+          206,
+          2,
+          1
+        ],
+        [
+          1665,
+          5761,
+          32,
+          0,
+          0
+        ],
+        [
+          359,
+          209,
+          1853,
+          0,
+          0
+        ],
+        [
+          2622,
+          0,
+          3,
+          127,
+          2
+        ],
+        [
+          181,
+          0,
+          7,
+          6,
+          6
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "precision": 0.6612,
+          "recall": 0.9701,
+          "f1_score": 0.7864,
+          "support": 9711
+        },
+        "DoS": {
+          "precision": 0.9521,
+          "recall": 0.7725,
+          "f1_score": 0.8529,
+          "support": 7458
+        },
+        "Probe": {
+          "precision": 0.882,
+          "recall": 0.7654,
+          "f1_score": 0.8195,
+          "support": 2421
+        },
+        "R2L": {
+          "precision": 0.9407,
+          "recall": 0.0461,
+          "f1_score": 0.0879,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.6667,
+          "recall": 0.03,
+          "f1_score": 0.0574,
+          "support": 200
+        }
+      },
+      "cv_accuracy": 0.9997,
+      "cv_f1": 0.9997
+    },
+    "xgboost": {
+      "model_name": "XGBoost",
+      "accuracy": 0.7972,
+      "precision": 0.8389,
+      "recall": 0.7972,
+      "f1_score": 0.764,
+      "roc_auc": 0.9633,
+      "false_positive_rate": 0.3097,
+      "confusion_matrix": [
+        [
+          9441,
+          57,
+          207,
+          3,
+          3
+        ],
+        [
+          1124,
+          6196,
+          138,
+          0,
+          0
+        ],
+        [
+          270,
+          164,
+          1987,
+          0,
+          0
+        ],
+        [
+          2417,
+          0,
+          3,
+          332,
+          2
+        ],
+        [
+          163,
+          0,
+          16,
+          6,
+          15
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "precision": 0.7038,
+          "recall": 0.9722,
+          "f1_score": 0.8165,
+          "support": 9711
+        },
+        "DoS": {
+          "precision": 0.9656,
+          "recall": 0.8308,
+          "f1_score": 0.8931,
+          "support": 7458
+        },
+        "Probe": {
+          "precision": 0.8452,
+          "recall": 0.8207,
+          "f1_score": 0.8328,
+          "support": 2421
+        },
+        "R2L": {
+          "precision": 0.9736,
+          "recall": 0.1206,
+          "f1_score": 0.2145,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.75,
+          "recall": 0.075,
+          "f1_score": 0.1364,
+          "support": 200
+        }
+      },
+      "cv_accuracy": 0.9997,
+      "cv_f1": 0.9997
+    },
+    "isolation_forest": {
+      "model_name": "Isolation Forest",
+      "accuracy": 0.5544,
+      "precision": 0.8144,
+      "recall": 0.5272,
+      "f1_score": 0.64,
+      "roc_auc": 0.0,
+      "false_positive_rate": 0.0,
+      "note": "Binary anomaly detector \u2014 cannot classify specific attack types"
+    }
+  }
+}
